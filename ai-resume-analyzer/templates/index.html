@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="intro">
+  <h1>Find the skill gaps before you apply</h1>
+  <p>Upload your resume and paste the job description. You get a fit score, the skills you match and the ones to work on.</p>
+</section>
+
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+<form class="panel" action="{{ url_for('analyze_route') }}" method="post" enctype="multipart/form-data">
+  <div class="grid">
+    <div>
+      <label for="resume_file">Resume (PDF, DOCX or TXT)</label>
+      <input id="resume_file" name="resume_file" type="file" accept=".pdf,.docx,.txt">
+      <label for="resume_text">Or paste your resume text</label>
+      <textarea id="resume_text" name="resume_text" rows="10"></textarea>
+    </div>
+    <div>
+      <label for="job_description">Job description</label>
+      <textarea id="job_description" name="job_description" rows="15" required></textarea>
+    </div>
+  </div>
+  <button type="submit">Analyze my resume</button>
+</form>
+{% endblock %}

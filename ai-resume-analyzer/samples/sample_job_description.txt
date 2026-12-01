@@ -1,0 +1,12 @@
+Machine Learning Engineer
+
+We are looking for a Machine Learning Engineer with 3+ years of experience to build and deploy NLP models.
+
+Requirements
+- Bachelor's degree in Computer Science or a related field
+- Strong Python and SQL skills
+- Experience with Machine Learning, Deep Learning and NLP
+- Hands-on with Scikit-learn, TensorFlow or PyTorch
+- Experience deploying models with Docker and AWS
+- Familiarity with Git, CI/CD and REST APIs
+- Good communication skills

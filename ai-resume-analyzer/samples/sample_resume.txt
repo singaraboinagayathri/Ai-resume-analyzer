@@ -1,0 +1,28 @@
+Priya Sharma
+priya.sharma@example.com | github.com/priyasharma
+
+SUMMARY
+Data science graduate with hands-on experience building NLP and machine learning models.
+
+SKILLS
+Python, SQL, Pandas, NumPy, Scikit-learn, NLTK, Flask, Git, Machine Learning, Data Visualization
+
+EXPERIENCE
+Data Science Intern - Brightwave Analytics
+Jun 2023 - Dec 2023
+- Built a text classification model with Scikit-learn and TF-IDF features
+- Created dashboards for stakeholders using Tableau
+
+Junior Data Analyst - Northfield Labs
+Jan 2024 - Present
+- Wrote SQL queries and Python scripts to automate weekly reports
+- Deployed a small Flask API for internal use
+
+PROJECTS
+Resume Classifier: NLP pipeline using NLTK and Scikit-learn.
+
+EDUCATION
+B.Tech in Computer Science, 2019 - 2023
+
+CERTIFICATIONS
+Google Data Analytics Certificate

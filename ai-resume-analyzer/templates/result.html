@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Your result: {{ r.score }}%{% endblock %}
+{% block content %}
+<section class="result-head">
+  <div class="ring" style="--score: {{ r.score }}" role="img" aria-label="Fit score {{ r.score }} percent">
+    <span>{{ r.score }}<small>%</small></span>
+  </div>
+  <div>
+    <h1>{{ r.label }}</h1>
+    <p>Based on {{ r.job_skills|length }} skills in the job description, your resume text and the experience it shows.</p>
+    <ul class="breakdown">
+      {% for name, value in r.breakdown.items() %}
+      <li><span>{{ {'skills':'Skill match','similarity':'Text similarity','experience':'Experience','qualification':'Qualification'}[name] }}</span>
+          <div class="bar"><i style="width: {{ value }}%"></i></div><b>{{ value }}%</b></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="two">
+  <div class="panel">
+    <h2>Skills you match ({{ r.matched_skills|length }})</h2>
+    {% if r.matched_skills %}<p class="tags good">{% for s in r.matched_skills %}<span>{{ s }}</span>{% endfor %}</p>
+    {% else %}<p class="muted">No skills from the job description were found in your resume.</p>{% endif %}
+  </div>
+  <div class="panel">
+    <h2>Skill gaps ({{ r.missing_skills|length }})</h2>
+    {% if r.missing_skills %}<p class="tags gap">{% for s in r.missing_skills %}<span>{{ s }}</span>{% endfor %}</p>
+    {% else %}<p class="muted">No gaps found. Every skill in the job description appears in your resume.</p>{% endif %}
+  </div>
+</section>
+
+<section class="panel">
+  <h2>What to improve</h2>
+  <ul class="tips">{% for t in r.suggestions %}<li>{{ t }}</li>{% endfor %}</ul>
+</section>
+
+<section class="panel">
+  <h2>What we found in your resume</h2>
+  <dl class="found">
+    <dt>Skills</dt>
+    <dd>{{ r.resume_skills|join(', ') or 'None detected' }}</dd>
+    <dt>Qualifications</dt>
+    <dd>{{ r.qualifications.degrees|join(', ') or 'No degree detected' }}
+        {% if r.qualifications.certifications %}<br>{{ r.qualifications.certifications|join('; ') }}{% endif %}
+        {% if r.required_degree %}<br><span class="muted">Job asks for: {{ r.required_degree }}</span>{% endif %}</dd>
+    <dt>Work experience</dt>
+    <dd>About {{ r.experience.years }} year(s)
+        {% if r.required_years %}<span class="muted"> (job asks for {{ r.required_years|round|int }}+)</span>{% endif %}
+        {% if r.experience.roles %}<br>{{ r.experience.roles|join('; ') }}{% endif %}</dd>
+    {% if r.extra_skills %}<dt>Extra skills</dt><dd>{{ r.extra_skills|join(', ') }}</dd>{% endif %}
+  </dl>
+</section>
+
+<p class="again"><a class="button" href="{{ url_for('index') }}">Analyze another resume</a></p>
+{% endblock %}
