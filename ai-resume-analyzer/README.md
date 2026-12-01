@@ -62,8 +62,8 @@ Score labels: **75+** Strong fit · **50–74** Moderate fit · **below 50** Nee
 ## Getting started
 
 ```bash
-git clone https://github.com/singaraboinagayathri/legal-docementation.git
-cd legal-docementation
+git clone https://github.com/singaraboinagayathri/Ai-resume-analyzer
+cd Ai-resume-analyzer
 
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
