@@ -62,7 +62,7 @@ Score labels: **75+** Strong fit · **50–74** Moderate fit · **below 50** Nee
 ## Getting started
 
 ```bash
-git clone https://github.com/singaraboinagayathri/Ai-resume-analyzer
+git clone https://github.com/singaraboinagayathri/Ai-resume-analyzer.git
 cd Ai-resume-analyzer
 
 python -m venv .venv
